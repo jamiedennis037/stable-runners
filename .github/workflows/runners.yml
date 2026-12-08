@@ -28,5 +28,5 @@ jobs:
         run: |
           git config user.name "runners-bot"
           git config user.email "runners-bot@users.noreply.github.com"
-          git add -A runners_*.json
+          git add -A runners_*.json runners_*.js
           if git diff --staged --quiet; then echo "No changes."; else git commit -m "Runners $(date -u +'%Y-%m-%d %H:%M UTC')" && git push; fi
