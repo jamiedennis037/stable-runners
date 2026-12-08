@@ -63,6 +63,11 @@ def fetch_day(day):
     out = {"date": day, "fetched": datetime.now(timezone.utc).isoformat(), "failedRaces": failed, "runners": runners}
     with open(f"runners_{day}.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False)
+    # Same data as a script, for pages that can't fetch JSON from another site (e.g. opened from OneDrive).
+    with open(f"runners_{day}.js", "w", encoding="utf-8") as f:
+        f.write("window.__RUNNERS=window.__RUNNERS||{};window.__RUNNERS[" + json.dumps(day) + "]=")
+        json.dump(out, f, ensure_ascii=False)
+        f.write(";")
     print(f"{day}: {len(runners)} runners in {races} races ({failed} failed)")
 
 
@@ -74,11 +79,12 @@ def main():
     for i in (0, 1):
         day = (today + timedelta(days=i)).isoformat()
         keep.add(f"runners_{day}.json")
+        keep.add(f"runners_{day}.js")
         try:
             fetch_day(day)
         except Exception as e:
             print(f"{day}: FAILED - {e}")
-    for f in glob.glob("runners_*.json"):          # drop old days
+    for f in glob.glob("runners_*.json") + glob.glob("runners_*.js"):          # drop old days
         if os.path.basename(f) not in keep:
             os.remove(f)
 
