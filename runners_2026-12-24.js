@@ -1,1 +1,1 @@
-window.__RUNNERS=window.__RUNNERS||{};window.__RUNNERS["2026-12-24"]={"date": "2026-12-24", "fetched": "2026-12-23T21:07:33.496049+00:00", "failedRaces": 0, "runners": []};
+window.__RUNNERS=window.__RUNNERS||{};window.__RUNNERS["2026-12-24"]={"date": "2026-12-24", "fetched": "2026-12-24T14:39:25.208920+00:00", "failedRaces": 0, "runners": []};
